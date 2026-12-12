@@ -1,0 +1,21 @@
+
+
+base_url = "example.com"
+
+title = "Effectae's site"
+description = "This is Effectae's site"
+
+[[taxonomies]]
+name = "tags"
+feed = true
+
+generate_feeds = true
+compile_sass = true
+build_search_index = false
+
+[markdown]
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[extra]
+indexs = [ "me", "posts", "about"]
