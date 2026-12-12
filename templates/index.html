@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{%- block WebTitle -%}
+{{ config.title }}
+{%- endblock -%}
+
+
+{%- block Body -%}
+
+<main style="
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:100dvh">
+    <div style="display:flex;flex-direction:column">
+        <h1>{{ config.title }}</h1>
+        <p>{{ config.description }}</p>
+
+        {% for index in config.extra.indexs %}
+        {% set page = get_page(path=index ~ ".md", allow_missing=true) %}
+        {% if page %}
+        <a href="{{ page.permalink }}">{{ page.title }}</a>
+        {% endif %}
+        {% endfor %}
+    </div>
+</main>
+
+{%- endblock -%}
