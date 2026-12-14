@@ -20,7 +20,7 @@
         {% for index in config.extra.indexs %}
         {% set page = get_page(path=index ~ ".md", allow_missing=true) %}
         {% if page %}
-        <a href="{{ page.permalink }}">{{ page.title }}</a>
+        <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
         {% endif %}
         {% endfor %}
     </div>
