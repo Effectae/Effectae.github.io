@@ -19,3 +19,4 @@ theme = "catppuccin-mocha"
 
 [extra]
 indexs = [ "me", "posts", "about"]
+navs = [ "posts", "about" ]
