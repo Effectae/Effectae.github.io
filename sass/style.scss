@@ -28,7 +28,7 @@ $Positions: Left 1, Center 2, Right 3;
 
 body {
   display: grid;
-  grid: 60px 1fr / 1fr 1fr 1fr;
+  grid: 60px 1fr / 260px 1fr 1fr;
 }
 
 header {
@@ -85,14 +85,16 @@ main {
   scrollbar-color: transparent transparent;
 }
 
-.Toc,
-.HLeft {
+.HLeft,
+.SideBar
+{
   text-align: left;
   padding-left: 20px;
 }
 
+.SideBar,
 .Toc {
-  padding-top: 20px;
+  padding-top: 10px;
   display: flex;
 
   flex-direction: column;
