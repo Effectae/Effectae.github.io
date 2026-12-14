@@ -4,16 +4,38 @@
 {{ config.title }}
 {%- endblock -%}
 
+{% block Heads %}
+<style>
+a { color : #000 }
+main {
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+div {
+    display:flex;
+    flex-direction:column;
+}
+
+</style>
+{% endblock %}
+
+{#
+  style="
+      display:flex;
+      justify-content:center;
+          align-items:center;
+          text-align:center;
+      min-height:100dvh"
+style="display:flex;flex-direction:column"
+      #}
 
 {%- block Body -%}
 
-<main style="
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    min-height:100dvh">
-    <div style="display:flex;flex-direction:column">
+<main>
+    <div>
         <h1>{{ config.title }}</h1>
         <p>{{ config.description }}</p>
 
