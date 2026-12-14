@@ -3,15 +3,15 @@
 base_url = "Effectae.github.io"
 
 title = "Effectae's site"
-description = "This is Effectae's site"
-
-[[taxonomies]]
-name = "tags"
-feed = true
+description = "Welcome to Effectae's site"
 
 generate_feeds = true
 compile_sass = true
 build_search_index = false
+
+[[taxonomies]]
+name = "tags"
+feed = true
 
 [markdown]
 [markdown.highlighting]
