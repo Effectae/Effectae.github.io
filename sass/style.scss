@@ -3,6 +3,109 @@
   margin: 0;
 }
 
-body {
-  min-height: 100%,
+html, body {
+  height: 100dvh;
+  overflow: hidden;
 }
+
+a {
+  color: #000;
+}
+
+a:focus,
+a:hover,
+a:active,
+{
+  color: #555;
+}
+
+$Positions: Left 1, Center 2, Right 3;
+@each $P, $idx in $Positions {
+  .H#{$P} {
+    grid-column: $idx;
+  }
+}
+
+body {
+  display: grid;
+  grid: 60px 1fr / 1fr 1fr 1fr;
+}
+
+header {
+  display: grid;
+
+  grid-template-columns: subgrid;
+  grid-row: 1;
+  grid-column: 1 / -1;
+
+  font-weight: 600;
+
+  align-items: center;
+  text-align: center;
+}
+
+.HLeft {
+  font-size: 26px;
+}
+
+.HRight {
+  font-size: 20px;
+}
+
+header a {
+  text-decoration: none;
+}
+
+main {
+  display: grid;
+
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  min-height:0;
+}
+
+.SideBar {
+  grid-column: 1;
+}
+
+.Content {
+  grid-column: 2 / -1;
+}
+
+.SideBar,
+.Content,
+{
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.Toc,
+.HLeft {
+  text-align: left;
+  padding-left: 20px;
+}
+
+.Toc {
+  padding-top: 20px;
+  display: flex;
+
+  flex-direction: column;
+}
+
+.TocItem {
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.TocItem:hover { background: #eee; }
+
+@for $i from 1 through 6 {
+  .TocLvl-#{$i} {
+    padding-left: $i * 6px;
+    font-weight: 700 - $i * 100;
+  }
+}
+
