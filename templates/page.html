@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{%- block WebTitle -%}
+{{ page.title}} / {{ config.title }}
+{%- endblock -%}
+
+{%- block Heads -%}
+<link rel="stylesheet" href="/style.css">
+{%- endblock -%}
+
+{% component renderTableWithChildren(t) %}
+<a href="{{ t.permalink | safe }}" class="TocItem TocLvl-{{ t.level }}">
+    {{ t.title }}
+</a>
+{% for c in t.children %}
+{{ <renderTableWithChildren t={c} /> }}
+{% endfor %}
+{% endcomponent %}
+
+{%- block Body -%}
+
+<header>
+    <div class="HLeft">
+        <a href="/">{{ config.title }}</a>
+    </div>
+    <div class="HRight">
+        {% for nav in config.extra.navs %}
+        {% set page = get_page(path=nav ~ ".md", allow_missing=true)%}
+        {% if page %}
+        <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+        {% endif %}
+        {% endfor %}
+    </div>
+</header>
+
+<main>
+    <div class="SideBar">
+    {% if page.toc | length > 0 %}
+    <nav class="Toc">
+    {% for t in page.toc %}
+        {{ <renderTableWithChildren t /> }}
+    {% endfor %}
+    </nav>
+    {% endif %}
+    </div>
+    <div class="Content">
+    {{ page.content | safe }}
+    </div>
+</main>
+
+{%- endblock -%}
+
