@@ -3,7 +3,6 @@ title = "Test Common MarkDown"
 date = 2026-12-12
 +++
 
-
 # Title headings
 ## 2
 ### 3
@@ -26,7 +25,7 @@ Heading level 2
 <https://www.markdownguide.org>
 <fake@example.com>
 
-[hobbit-hole][1]
+[code](#code)
 
 # Emphasis
 
