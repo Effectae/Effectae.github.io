@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{%- block WebTitle -%}
+{%- if page -%}
+{{ page.title}}
+{%- elif section -%}
+{{ section.title }}
+{%- endif %} / {{ config.title }}
+{%- endblock -%}
+
+{%- block Heads -%}
+<link rel="stylesheet" href="/style.css">
+{%- endblock -%}
+
+{% component renderTableAndChildren(t) %}
+<a href="{{ t.permalink | safe }}" class="TocItem TocLvl-{{ t.level }}">
+    {{ t.title }}
+</a>
+{% for c in t.children %}
+{{ <renderTableAndChildren t={c} /> }}
+{% endfor %}
+{% endcomponent %}
+
+{%- block Body -%}
+<header>
+    <div class="HLeft">
+        <a href="/">{{ config.title }}</a>
+    </div>
+    <div class="HRight">
+        {% for nav in config.extra.navs %}
+        {% set page = get_page(path=nav ~ ".md", allow_missing=true)%}
+        {% if page %}
+        <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+        {% endif %}
+        {% endfor %}
+    </div>
+</header>
+
+<main>
+    {%- block Main -%}
+
+    {%- if page -%}
+    {%- set content_info=page -%}
+    {%- elif section -%}
+    {%- set content_info=section -%}
+    {%- endif -%}
+
+    <div class="SideBar">
+        {%- block SideBar -%}
+        <h3>{{ content_info.title }}</h3>
+        
+        {%- if content_info.description or content_info.date or content_info.updated or content_info.taxonomies -%}
+        <div class="Info">
+        {%- if content_info.description -%}
+        <p class="Desc">{{ content_info.description }}</p>
+        {%- endif -%}
+
+        {%- if content_info.date -%}
+        <p class="Date">{{ content_info.date }}</p>
+        {%- endif -%}
+
+        {%- if content_info.updated -%}
+        <p class=Update>{{ content_info.updated }}</p>
+        {%- endif -%}
+
+        {%- if content_info.taxonomies -%}
+        <ul class="TaxsBox">
+            {%- for TaxName,Terms in content_info.taxonomies -%}
+                <li class="Taxline">
+                {%- set Tax=get_taxonomy(kind=TaxName,lang=content_info.lang) -%}
+                <a class="Tax" href="{{ Tax.permalink | safe }}">{{ TaxName }}</a>:
+                {%- for TermName in Terms -%}
+                    {%- set Term=get_taxonomy_term(kind=TaxName,term=TermName,lang=content_info.lang) -%}
+                    <a class="TaxTerm" href="{{ Term.permalink | safe }}">{{ TermName }}</a>
+                {%- endfor -%}
+                </li>
+            {%- endfor -%}
+        </ul>
+        {%- endif -%}
+
+        </div>
+        {%- endif -%}
+
+        {%- if content_info.toc | length > 0 -%}
+        <nav class="Toc">
+            {%- for t in page.toc -%}
+                {{ <renderTableAndChildren t /> }}
+            {%- endfor -%}
+        </nav>
+        {%- endif -%}
+        {%- endblock %}
+    </div>
+
+    <div class="Content">
+    {%- block Content -%}
+    {{ content_info.content | safe }}
+    {%- endblock -%}
+    {%- block Supplement -%}
+    {%- endblock %}
+    </div>
+    {%- endblock -%}
+</main>
+{%- endblock -%}

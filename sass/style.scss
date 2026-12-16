@@ -3,13 +3,17 @@
   margin: 0;
 }
 
-html, body {
-  height: 100dvh;
-  overflow: hidden;
+:root {
+}
+
+body {
+  background-image: linear-gradient(0, #0002 1px, #fff0 0), linear-gradient(90deg, #0002 1px, #fff0 0);
+  // background-image: radial-gradient(circle,#0003 1px,#fff0 0);
+  background-size: 10px 10px;
 }
 
 a {
-  color: #000;
+  color: #333;
 }
 
 a:focus,
@@ -17,6 +21,11 @@ a:hover,
 a:active,
 {
   color: #555;
+}
+
+html, body {
+  height: 100dvh;
+  overflow: hidden;
 }
 
 $Positions: Left 1, Center 2, Right 3;
@@ -85,6 +94,10 @@ main {
   scrollbar-color: transparent transparent;
 }
 
+.Content {
+  padding: 16px;
+}
+
 .HLeft,
 .SideBar
 {
@@ -112,5 +125,16 @@ main {
     padding-left: $i * 6px;
     font-weight: 700 - $i * 100;
   }
+}
+
+
+.TaxTerm,
+.TaxsBox,
+{
+  padding-left: .2em;
+}
+
+.Taxline {
+  list-style: none;
 }
 
