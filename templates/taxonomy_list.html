@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{%- block WebTitle -%}
+{{ taxonomy.name }} / {{ config.title }}
+{%- endblock -%}
+
+{%- block Heads -%}
+<link rel="stylesheet" href="/style.css">
+{%- endblock -%}
+
+{%- block Body -%}
+<header>
+    <div class="HLeft">
+        <a href="/">{{ config.title }}</a>
+    </div>
+    <nav class="HRight">
+        {% for nav in config.extra.navs %}
+        {% set page = get_page(path=nav, allow_missing=true) %}
+        {% if page %}
+        <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+        {% endif %}
+        {% endfor %}
+    </nav>
+</header>
+
+<main>
+    <aside class="SideBar">
+        <h1>{{ taxonomy.name }}</h1>
+        <p>{{ terms | length }} term{% if terms | length != 1 %}s{% endif %}</p>
+    </aside>
+
+    <section class="Content">
+        <ul class="TaxsBox">
+            {% for term in terms %}
+            <li class="Taxline">
+                <a class="TaxTerm" href="{{ term.permalink | safe }}">{{ term.name }}</a>
+                <span>({{ term.pages | length }})</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{%- endblock -%}

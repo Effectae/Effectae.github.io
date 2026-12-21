@@ -1,5 +1,37 @@
 {% extends "content.html" %}
 
 {%- block Supplement -%}
-{{ section.components }}
+
+{% if section.subsections %}
+<section>
+    <h2>Sections</h2>
+    <ul>
+        {% for subsection_path in section.subsections %}
+        {% set subsection = get_section(path=subsection_path) %}
+        <li><a href="{{ subsection.permalink | safe }}">{{ subsection.title }}</a></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if section.pages %}
+<section>
+    <h2>Pages</h2>
+    <ul>
+        {% for page in section.pages %}
+        <li>
+            <article>
+                <h3><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h3>
+                {% if page.date %}
+                <p><time datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%Y-%m-%d") }}</time></p>
+                {% endif %}
+                {% if page.description %}
+                <p>{{ page.description }}</p>
+                {% endif %}
+            </article>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
 {%- endblock -%}

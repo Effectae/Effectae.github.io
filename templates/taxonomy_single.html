@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{%- block WebTitle -%}
+{{ term.name }} / {{ taxonomy.name }} / {{ config.title }}
+{%- endblock -%}
+
+{%- block Heads -%}
+<link rel="stylesheet" href="/style.css">
+{%- endblock -%}
+
+{%- block Body -%}
+<header>
+    <div class="HLeft">
+        <a href="/">{{ config.title }}</a>
+    </div>
+    <nav class="HRight">
+        {% for nav in config.extra.navs %}
+        {% set page = get_page(path=nav ~ ".md", allow_missing=true) %}
+        {% if page %}
+        <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+        {% endif %}
+        {% endfor %}
+    </nav>
+</header>
+
+<main>
+    <aside class="SideBar">
+        <h1>{{ term.name }}</h1>
+        <p>{{ term.pages | length }} page{% if term.pages | length != 1 %}s{% endif %}</p>
+        {% set taxonomy_page = get_taxonomy(kind=taxonomy.name, lang=lang) %}
+        <p><a href="{{ taxonomy_page.permalink | safe }}">All {{ taxonomy.name }}</a></p>
+    </aside>
+
+    <section class="Content">
+        <ul class="TaxsBox">
+            {% for page in term.pages %}
+            <li class="Taxline">
+                <article>
+                    <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+                    {% if page.date %}
+                    <p class="Date">
+                        <time datetime="{{ page.date | date(format="%Y-%m-%d") }}">
+                            {{ page.date | date(format="%Y-%m-%d") }}
+                        </time>
+                    </p>
+                    {% endif %}
+                    {% if page.description %}
+                    <p class="Desc">{{ page.description }}</p>
+                    {% endif %}
+                </article>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+{%- endblock -%}
