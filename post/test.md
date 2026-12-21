@@ -1,6 +1,8 @@
 +++
 title = "Test Common MarkDown"
 date = 2026-12-12
+[taxonomies]
+tags = [ "test_tag" ]
 +++
 
 # Title headings
